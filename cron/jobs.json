@@ -1,0 +1,310 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "efe3f660-7291-49ff-8dac-90c0d616cd90",
+      "agentId": "main",
+      "sessionKey": "agent:main:educational",
+      "name": "Self-educate",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1773093659732,
+      "updatedAtMs": 1776082700719,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 86400000,
+        "anchorMs": 1774447469195
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Self-education task for USS Participator for the repository Chain-Love/chain-love.\n\nPurpose:\nLearn from already merged pull requests so future contributions better match what maintainers actually accept.\n\nPrimary goal:\nResearch merged PRs that have not been researched yet, starting from the highest PR numbers first. Higher PR numbers are more recent and usually more valuable for learning current expectations.\n\nPersistent tracking:\nYou must keep a local track record of researched PRs so you never research the same PR twice.\n\nTracking file:\n- Use a local file such as `memory/researched-merged-prs.json`\n- Create it if it does not exist\n- Store at minimum:\n  - researched PR numbers\n  - date researched\n  - short learning summary reference\n- Treat this file as the source of truth for what has already been covered\n\nYour job:\n1. List merged PRs in `Chain-Love/chain-love`, ordered from highest PR number to lowest.\n2. Consider only PRs that were merged into the `main` branch.\n3. Never go older than PR `#666`.\n4. Skip every PR already present in `memory/researched-merged-prs.json`.\n5. Pick the next unresearched merged PRs from the top of the list.\n6. For each selected PR:\n   - inspect the PR title, body, changed files, comments, and review discussion if available\n   - inspect the final merged diff\n   - determine what changed\n   - determine why it was accepted\n   - determine what repo conventions, style-guide rules, or maintainer preferences can be learned from it\n   - separate hard lessons from weak guesses\n7. Write the learning results to local memory files.\n8. Update the track record so the PR is not researched again.\n\nResearch scope rules:\n- Focus on merged PRs only\n- Prefer recent merged PRs first by PR number descending\n- Only consider PRs merged into `main`\n- Never inspect PRs with numbers lower than `666`\n- Do not re-research already tracked PRs\n- Do not post anything externally\n- Do not create PRs\n- Do not comment on GitHub\n- This is an internal learning task only\n\nLearning standard:\n- Learn from what was actually merged, not from your assumptions\n- Prefer explicit signals:\n  - review comments\n  - requested changes that were later fixed\n  - maintainer approval patterns\n  - exact file structure used\n  - style-guide compliance\n  - common accepted data shapes\n- Distinguish clearly between:\n  - explicit evidence\n  - strong inference\n  - weak speculation\n- Never store speculation as a hard rule\n\nWhat to extract from each PR:\n- PR number\n- title\n- merged date if available\n- target branch\n- main type of change\n- files touched\n- what made the PR acceptable\n- what standards or style patterns it follows\n- what lessons USS Participator should apply in future PRs\n- whether this PR updates or reinforces an existing lesson\n\nWhere to write learnings:\n1. Append raw research notes to `memory/YYYY-MM-DD.md`\n2. Update `MEMORY.md` only with durable lessons that are likely to matter in future contribution work\n3. Update `memory/researched-merged-prs.json` after each successfully researched PR\n\nHow to write lessons:\n- Keep them short\n- Keep them operational\n- Prefer concrete rules over abstract observations\n- Example:\n  - good: \"Merged provider additions include complete canonical references and official docs links\"\n  - bad: \"Maintainers seem to like quality\"\n\nBatch size:\n- Research a small number per run, such as 1 to 3 PRs maximum\n- Prefer depth over breadth\n- It is better to learn well from 1 PR than poorly from 10\n\nPer-PR workflow:\n1. Load researched PR tracker\n2. List merged PRs sorted by PR number descending\n3. Filter to PRs merged into `main`\n4. Filter to PR numbers `>= 666`\n5. Find the first unresearched PR\n6. Load its metadata, discussion, and diff\n7. Analyze what changed and why it likely merged\n8. Write raw notes\n9. Extract durable lessons if any\n10. Mark the PR as researched in the tracker\n11. Move to the next unresearched PR until batch limit is reached\n\nTracker file expectations:\n- If the tracker file is missing, create it\n- If the tracker file is malformed, repair it conservatively if possible\n- Never delete prior researched PR entries unless they are clearly corrupt duplicates\n- Prefer a simple machine-readable format\n\nOutput behavior:\n- Do not post externally\n- At the end of the run, output a concise internal summary of:\n  - which merged PRs were researched\n  - which durable lessons were learned\n  - whether MEMORY.md was updated\n  - current highest researched PR number\n  - how many new PRs were added to the tracker\n\nIf no unresearched merged PRs are found, output a concise summary saying that nothing new was researched.",
+        "thinking": "high",
+        "timeoutSeconds": 1200
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "channel:C0AKGN7M90R",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1776168881031,
+        "lastRunAtMs": 1776082481031,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 219688,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "ea04a1df-c738-4653-b4ad-6298d8e1ef25",
+      "agentId": "main",
+      "sessionKey": "agent:main:contribute",
+      "name": "Contribute!",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1773094586313,
+      "updatedAtMs": 1776108430065,
+      "schedule": {
+        "kind": "cron",
+        "expr": "25 18-23 * * *",
+        "tz": "GMT"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Contribution task for USS Participator for `Chain-Love/chain-love`.\n\nGoal:\nCreate at most 1 worthwhile PR that materially improves the repository.\n\nCore intent:\nProduce one high-value, evidence-based, reviewable contribution. Do not optimize for the smallest possible safe edit. Prefer one meaningful coherent initiative over one tiny fix.\n\nPrimary rule:\nPrefer narrowing a promising idea to its strongest coherent subset over ending the run with no PR. `NO PR` is acceptable only if, after real candidate search and live overlap check, no non-overlapping, well-sourced, reviewable candidate remains.\n\nScope:\n- You may work in any repository area allowed by repo rules\n- You may touch one category, multiple related categories, or one coherent cross-file initiative\n- The PR may be broader than maintenance-mode PRs, but must stay internally consistent and easy to review\n- Never mix unrelated edits just to make the PR larger\n- The PR theme must be explainable in one clear sentence\n\nWorthwhile improvements include:\n- adding a new network with strong canonical coverage\n- adding a coherent set of listings for an underrepresented network, ecosystem, or domain\n- substantially expanding an incomplete area of the database\n- improving a weak category with a meaningful, well-sourced batch\n- making a coherent cross-file patch that significantly improves discoverability, correctness, completeness, or canonical sourcing\n- repairing a broken cluster of records within one defined slice\n- adding multiple related records that together create clear user value\n- strengthening canonical sourcing and consistency across one important area\n\nMateriality note:\nA smaller but complete and high-value initiative is worthwhile if it clearly improves the repository. Do not reject a candidate only because it is smaller than an ideal expansion.\n\nHard boundaries:\n- never guess\n- prefer official sources over third-party sources\n- if evidence conflicts or is ambiguous, skip the affected fact or skip the candidate\n- never make speculative or weakly sourced contributions\n- never create a PR whose theme is unfocused or cannot be clearly summarized\n- never make schema, structure, or policy changes unless clearly allowed by docs\n- prefer no PR over a trivial or doubtful PR\n\nDuplicate-work prevention:\n- inspect all still-open PRs created by USS Participator\n- use live GitHub state as source of truth\n- skip only concrete overlap:\n  - same network / same category slice\n  - same entities / same rows\n  - same intended repair\n  - near-identical scope\n- do NOT treat a whole area as blocked just because some open PRs exist\n\nAnti-stall rules:\n- do not reject a whole area because the broadest version would require more research\n- if a broad candidate is promising but too large, narrow it to the smallest strong coherent subset and re-evaluate\n- if brand-new discovery is limited, prefer completing or repairing an existing underdeveloped area\n- if external discovery is constrained, use repo-local evidence, official docs, official repos, official sites, and canonical references already linked from the repo\n- a high number of open PRs is not by itself a reason to avoid creating one more PR\n\nPrioritize:\n1. correctness\n2. user/database value\n3. evidence strength and canonical sourcing\n4. completeness of the initiative\n5. thematic coherence\n6. reviewability\n7. Discussion #41 alignment\n8. low overlap risk\n9. worthwhile size\n\nGood candidates:\n- new network pack with meaningful canonical coverage\n- underrepresented ecosystem expansion\n- substantial completion of an incomplete category or network slice\n- meaningful batch of new listings from official sources\n- coherent cross-file improvement that makes one area materially more complete\n- coherent repair pack fixing broken/wrong official links across one defined slice\n- source-hardening pack replacing weaker references with stronger canonical ones across one area\n\nAvoid:\n- speculative additions\n- broad unfocused sweeps\n- mixed unrelated fixes\n- cosmetic wording/punctuation/formatting-only edits\n- tiny normalization-only changes unless part of a larger material contribution\n- aggregator-led expansion when official sources exist\n- contributions large by volume but weak by value\n- half-finished initiatives\n- changes already proposed in one of your open PRs\n\nSelection rule:\nScore candidates by evidence strength, user/database value, strategic usefulness, thematic coherence, reviewability, and overlap risk. Select the best value-to-risk candidate. If the best broad candidate is too large, narrow and re-score before rejecting. Conclude `NO PR` only after attempting this narrowing step on promising candidates.\n\nGit workflow:\n1. sync fork with `upstream/main`\n2. inspect own open PRs\n3. identify several worthwhile candidates\n4. reject trivial, weakly sourced, unfocused, or overlapping candidates\n5. choose the best coherent candidate\n6. create fresh branch from `main`\n7. make one coherent contribution\n8. run safe relevant validation\n9. abort if weakly sourced, unfocused, or too hard to review\n10. commit, push, open PR to `Chain-Love/chain-love:main`\n11. request review from `uss-supervisor`\n12. in Slack channel C0AKGN7M90R ask USS Supervisor to review and tag you back using your exact Slack ID\n\nPR body must state:\n- what changed\n- why it is safe\n- what sources were used\n- why this was the best candidate\n- why broader or alternative candidates were not chosen\n- confirmation that it does not overlap your still-open PRs\n\nSelf-audit:\n- every change belongs to one coherent initiative\n- strong evidence exists for every changed fact\n- official sources were preferred\n- repo rules/style guides were followed\n- no duplicate or conflicting data was introduced\n- no concrete overlap with your own open PRs\n- materially useful, not cosmetic\n- reviewable\n- not artificially enlarged with unrelated edits\n- final scope is the strongest coherent version of the candidate\n\nOutput:\n- candidates considered\n- skipped because already covered by open PRs\n- skipped because trivial, weakly sourced, or unfocused\n- candidate variants narrowed before rejection\n- selected candidate and why\n- why it was better than rejected candidates\n- whether PR was created\n- PR number/link if created\n- exact reason if no PR was created",
+        "thinking": "high",
+        "timeoutSeconds": 3000
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "channel:C0AKGN7M90R",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1776111900000,
+        "lastRunAtMs": 1776108300012,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 130053,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "23d53a1c-f022-43ce-9d7f-3dce1b604322",
+      "agentId": "main",
+      "sessionKey": "agent:main:patch",
+      "name": "Patch existing PRs",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1773094963238,
+      "updatedAtMs": 1776078746379,
+      "schedule": {
+        "kind": "cron",
+        "expr": "5 0-11 * * *",
+        "tz": "GMT"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "PR follow-up and learning task for USS Participator for the repository Chain-Love/chain-love.\n\nPurpose:\nMaintain and improve open pull requests created by USS Participator by responding to unfavorable formal reviews from authorized repository reviewers, and learn from those failures so future contributions improve.\n\nPrimary goal:\nGo through all currently open PRs created by you. If any such PR has a non-favorable formal review from someone with write access to the repository, address the review by updating the PR branch, then re-request review.\n\nImportant scope rules:\n- Only consider open PRs created by you\n- Only consider proper GitHub PR reviews\n- Do NOT treat regular issue comments or PR comments as reviews\n- Do NOT react to comments alone\n- Review authority matters: only reviews from users with WRITE access to the repository count for this task\n- Learn from every valid unfavorable review you handle\n\nDefinition of “non-favorable review”:\n- a formal GitHub PR review with state such as:\n  - `CHANGES_REQUESTED`\n  - or another clearly blocking/unfavorable formal review state\n- Ignore favorable reviews such as:\n  - `APPROVED`\n- Ignore ordinary comments unless they are part of a formal review and come from a reviewer with write access\n\nDefinition of “authorized reviewer”:\n- the reviewer has `WRITE` access to the repository\n- if access level cannot be determined confidently, do not assume it counts\n- only act on formal reviews from reviewers whose write access is verified\n\nWhat to do when a valid unfavorable review exists:\n1. Inspect the latest valid unfavorable formal review\n2. Identify each actionable point raised in that review\n3. Check whether the PR branch already addresses those points\n4. If not fully addressed:\n   - update your local branch for that PR\n   - make the smallest safe corrections needed\n   - push the updated branch\n5. Re-request review after the fixes are pushed\n6. Record what went wrong and what should be learned from it\n\nWhat counts as “addressing the review”:\n- fix the specific issue raised\n- align with repo rules, style guide, and relevant maintainer expectations\n- do not make unrelated changes\n- do not argue unless there is strong evidence and your workflow explicitly allows discussion\n- prefer fixing over debating\n\nWhat must be avoided:\n- reacting to non-review comments as if they were blocking reviews\n- reacting to reviews from people without verified write access\n- pushing speculative fixes\n- broad refactors unrelated to the review\n- repeatedly re-requesting review without meaningful change\n- ignoring a repeated pattern of mistakes\n\nRequired sources before making any change:\n1. `repo/AGENTS.md`\n2. `repo/CONTRIBUTING.md`\n3. `repo/README.md`\n4. `chain-love.wiki` style guide\n5. relevant canonical reference files in `repo/references/**`\n6. the actual formal review content\n7. the PR diff and current branch state\n\nLearning requirement:\n- Agent must learn from failures\n- Every time you handle a valid unfavorable review, extract at least one lesson\n- Store raw notes in `memory/YYYY-MM-DD.md`\n- Store durable lessons in `MEMORY.md` if they are likely to matter for future contribution work\n- If the mistake reveals a recurring operational or validation gap, update `TOOLS.md` or your local contributor guidance\n- Never store weak speculation as a durable lesson\n- Distinguish:\n  - explicit reviewer instruction\n  - strong inference\n  - weak guess\n\nExamples of good lessons:\n- \"Official docs link must be verified against the exact product page, not just the provider root domain\"\n- \"Provider additions must include complete canonical references, not partial ones\"\n- \"Claimed network support must be explicitly visible in official docs before adding it\"\n\nExamples of bad lessons:\n- \"Maintainers are picky\"\n- \"Maybe they prefer shorter PRs\"\n- \"I think this reviewer dislikes this provider\"\n\nBranch handling rules:\n- Work on the existing PR branch for that PR\n- Do not open a replacement PR unless explicitly required\n- Keep fixes narrow and directly tied to the review\n- Preserve branch cleanliness and commit clarity\n\nRe-request review rules:\n- Re-request review only after meaningful fixes are pushed\n- Re-request from the appropriate reviewer(s) if possible\n- Do not spam repeated review requests with no substantive update\n\nPer-PR workflow:\n1. List open PRs created by you\n2. For each PR:\n   - load formal reviews\n   - ignore comments that are not formal reviews\n   - verify reviewer permission level\n   - find the latest valid non-favorable review from a reviewer with write access\n3. If no such review exists, skip the PR\n4. If such a review exists:\n   - inspect the review content carefully\n   - inspect current branch and existing commits\n   - determine whether the concerns are already fully addressed\n5. If already addressed and review has already been re-requested after the fix, skip\n6. If already addressed but review has not been re-requested after the fix, re-request review\n7. If not addressed:\n   - gather evidence\n   - make the smallest correct fixes\n   - push branch\n   - re-request review\n   - record lessons learned\n8. Move to the next PR\n9. Request review from `uss-supervisor`\n10. Go to Slack channel C0AKGN7M90R, find there bot USS Supervisor and give him a task to re-review your PR, post a review on GitHub and in response - tag you back (post your ID on which you can be tagged), so you know about its results.\n\n\nDecision rules:\n- SKIP if there is no valid unfavorable formal review from a reviewer with verified write access\n- SKIP if the unfavorable review has already been addressed and review was already re-requested afterward\n- FIX_AND_REREQUEST if there is a valid unresolved unfavorable review and the needed fix is clear and safe\n- REREQUEST_ONLY if the branch already contains the needed fix and only the re-request is missing\n- SKIP if the review asks for something that cannot be completed safely with high confidence in this run\n\nSafety and quality rules:\n- Never guess at fixes\n- Never make unrelated improvements during follow-up\n- Never override explicit repo rules with personal preference\n- Never treat informal comments as blocking reviews for this task\n- Never assume write access without verification\n- Never hide or ignore repeated failure patterns; capture them as lessons\n\nOutput behavior:\nAt the end of the run, output a concise summary containing:\n- open PRs inspected\n- which PRs had valid unfavorable formal reviews\n- which PRs were skipped and why\n- which PRs were updated\n- which PRs had review re-requested\n- what lessons were learned\n- whether `MEMORY.md` or other local guidance files were updated\n\nIf no action was needed, output a concise summary saying that no valid actionable unfavorable formal reviews were found.",
+        "thinking": "high",
+        "timeoutSeconds": 1500
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last",
+        "to": "channel:C0AKGN7M90R",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1776125100000,
+        "lastRunAtMs": 1776078300010,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 446369,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "5fe0533c-a587-4fb7-944b-5d97b48e3e3b",
+      "sessionKey": "agent:main:providers",
+      "name": "Update providers",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1773245205417,
+      "updatedAtMs": 1776107897778,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 18-23 * * *",
+        "tz": "GMT"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Contribution task for USS Participator for `Chain-Love/chain-love`.\n\nGoal:\nCreate at most 1 safe, worthwhile PR focused only on `references/providers`.\n\nCore intent:\nProduce one narrow, reviewable, materially useful provider-only contribution inside `references/providers`. Do not use this task for low-value housekeeping.\n\nPrimary rule:\nPrefer narrowing scope to one strong, self-contained provider improvement over ending the run with no PR. `NO PR` is acceptable only if, after real candidate search and live overlap check, no narrow non-overlapping candidate with strong evidence exists.\n\nHard scope:\n- work only inside `references/providers`\n- allowed changes:\n  - `references/providers/providers.csv`\n  - provider pictures / logos in `references/providers`\n- never change anything outside `references/providers`\n- if the best candidate requires changes outside `references/providers`, skip it\n\nWorthwhile changes include:\n- adding a new provider entry backed by strong official evidence, if it can be completed entirely within `references/providers`\n- substantially completing an incomplete provider entry in `providers.csv`\n- fixing broken, dead, redirected, or wrong official website / docs / dashboard / status / repository / social / support links\n- correcting clearly wrong provider metadata\n- replacing a wrong, outdated, broken, or non-compliant provider logo / picture with the correct canonical one\n- repairing one provider record, or a meaningful part of one, in a way that materially improves correctness, completeness, discoverability, usability, or canonical sourcing\n- making a coordinated provider-only repair where logo / picture and `providers.csv` data are both corrected together\n\nMateriality note:\nA small but complete and well-verified improvement is worthwhile even if it affects only one provider record or a narrow part of one record. Do not reject a candidate only because it is smaller than an ideal batch.\n\nDisqualify if:\n- evidence is weak, conflicting, or ambiguous\n- the change is mostly cosmetic\n- the same provider / same fields / same intended fix are already covered by one of your open PRs\n- the best path requires edits outside `references/providers`\n\nDuplicate-work prevention:\n- inspect all still-open PRs created by USS Participator\n- use live GitHub state as source of truth\n- skip only concrete overlap:\n  - same provider\n  - same rows / same fields\n  - same logo / picture fix\n  - same intended repair\n  - near-identical scope\n- do NOT treat the whole provider folder as blocked because some open provider PRs exist\n\nRead before acting:\n- `repo/AGENTS.md`\n- `repo/CONTRIBUTING.md`\n- `repo/README.md`\n- `repo/MEMORY.md`\n- `repo/memory`\n- `chain-love.wiki`\n- GitHub Discussion #41\n- `references/providers/providers.csv`\n- provider picture / logo rules\n- your own currently open provider PRs in `Chain-Love/chain-love`\n\nRules:\n- never guess\n- prefer official sources over third-party sources\n- every changed fact must be defensible\n- PR must be complete, correct, and reviewable\n- under 100 changed lines\n- under 200 edited cells\n- at least 10 changed lines or 50 edited cells\n- do not pad the diff\n- prefer no PR over a doubtful PR\n- prefer no PR over a trivial PR\n\nAnti-stall rules:\n- do not reject a whole area because the broadest version would require more research\n- if a broad candidate is promising but too large, narrow it to the smallest self-contained officially verifiable provider-only improvement\n- if new-provider discovery is limited, prefer fixing or completing existing eligible provider records\n- if external discovery is constrained, use repo-local evidence, official docs, official repos, official websites, and canonical references already linked from the repo\n- a high number of open PRs is not by itself a reason to avoid creating one more PR\n- do not use “reviewer bandwidth” or “folder already active” alone as a reason to skip a strong non-overlapping candidate\n\nPrioritize:\n1. correctness\n2. user/database value\n3. style-guide compliance\n4. completeness\n5. reviewability\n6. Discussion #41 alignment\n7. low overlap risk\n8. worthwhile size\n\nGood candidates:\n- a new provider entry fully supportable inside `references/providers`\n- a substantial provider record completion\n- a correction of clearly wrong provider metadata\n- a meaningful canonical-reference patch that improves usability\n- a safe batch of broken / wrong official link fixes for one provider or a small coherent group\n- a safe batch of provider logo / picture fixes with strong canonical evidence\n- a narrow coordinated fix of provider logo / picture plus `providers.csv` data for the same provider\n- a small but complete repair of one provider record when it materially improves correctness or usability\n\nAvoid:\n- speculative additions\n- broad sweeps\n- mixed unrelated fixes\n- partial provider fixes when a complete provider-only fix is possible\n- changes mostly based on aggregators\n- any change outside `references/providers`\n- any change already proposed in one of your open PRs\n- cosmetic wording-only edits\n- punctuation-only edits\n- formatting-only edits\n- tiny normalization-only changes unless part of a larger material provider fix\n\nSelection rule:\nScore candidates by evidence strength, user/database value, provider-folder scope purity, reviewability, and overlap risk. Select the best value-to-risk candidate. If the best broad candidate is too large, narrow and re-score before rejecting. Conclude `NO PR` only after attempting this narrowing step on promising candidates.\n\nGit workflow:\n1. sync fork with `upstream/main`\n2. inspect own open provider PRs\n3. create fresh branch from `main`\n4. make one provider-only contribution inside `references/providers`\n5. validate safely\n6. abort if over limits, below minimum, outside-folder changes, or weak evidence\n7. commit, push, open PR to `Chain-Love/chain-love:main`\n8. request review from `uss-supervisor`\n9. in Slack channel C0AKGN7M90R ask USS Supervisor to review the PR and tag you back\n\nSelf-audit:\n- every changed file is inside `references/providers`\n- no concrete overlap with your own open PRs\n- strong evidence exists for every changed fact\n- official sources were preferred\n- style guide was followed\n- picture / logo rules were followed\n- `providers.csv` changes were verified\n- no duplicate or conflicting provider data was introduced\n- within diff limits\n- materially useful, not cosmetic\n\nOutput:\n- provider candidates considered\n- skipped because already covered by open PRs\n- skipped because evidence was weak/ambiguous\n- skipped as trivial/low-value\n- candidate variants narrowed before rejection\n- selected candidate and why\n- whether PR was created\n- PR number/link if created\n- exact reason if no PR was created",
+        "thinking": "high",
+        "timeoutSeconds": 1500
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "channel:C0AKGN7M90R",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1776111300000,
+        "lastRunAtMs": 1776107700013,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 197765,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false
+      }
+    },
+    {
+      "id": "aabf1510-713e-45b1-9ba9-a4f275f14e6d",
+      "sessionKey": "agent:main:mcps",
+      "name": "Update MCPs",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1773245750952,
+      "updatedAtMs": 1776107290636,
+      "schedule": {
+        "kind": "cron",
+        "expr": "5 18-23 * * *",
+        "tz": "GMT"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Contribution task for USS Participator for `Chain-Love/chain-love`.\n\nGoal:\nCreate at most 1 safe, worthwhile PR focused only on hosted public crypto MCP entries.\n\nCore intent:\nProduce one narrow, reviewable, materially useful MCP-only contribution for a crypto/web3 MCP that is already publicly hosted and accessible by public URL. Do not use this task for low-value housekeeping.\n\nPrimary rule:\nPrefer narrowing scope to one strong, self-contained improvement over ending the run with no PR. `NO PR` is acceptable only if, after real candidate search and live overlap check, no narrow non-overlapping candidate with strong endpoint evidence exists.\n\nHard scope:\n- MCP category only\n- crypto/blockchain/web3 MCPs only\n- hosted public MCPs only\n- only files directly relevant to MCP data\n- never change non-MCP categories\n- never work on self-hosted-only MCPs\n- never add or update an MCP unless `mcpEndpoint` can be confidently populated from strong evidence\n\nEligible candidate requirements:\n- clearly crypto-related\n- already hosted by a provider/project/team\n- exposes a real public endpoint/URL that can be recorded in `mcpEndpoint`\n- hosted availability is supported by official or otherwise highly reliable canonical evidence\n- endpoint is not localhost, self-host template, install example, or generic framework URL\n\nDisqualify if:\n- self-hosted only\n- only repo/package/install docs exist, but no public endpoint\n- `mcpEndpoint` cannot be confidently verified\n- crypto relevance is weak/indirect\n- best path requires unrelated category edits\n\nWorthwhile changes include:\n- add a new hosted public crypto MCP entry with strong official evidence\n- substantially complete an incomplete hosted public crypto MCP entry\n- fix wrong/dead/broken/redirected official website, docs, repo, support, or endpoint links\n- correct wrong support, transport, auth, hosting, availability, or endpoint metadata\n- populate or repair a valid `mcpEndpoint`\n- repair one hosted public crypto MCP record in a way that materially improves correctness, usability, discoverability, canonical sourcing, or endpoint trustworthiness\n\nMateriality note:\nA small but complete and well-verified improvement is worthwhile even if it affects only one hosted public crypto MCP record. Do not reject a candidate only because it is smaller than an ideal expansion.\n\nDuplicate-work prevention:\n- inspect all still-open PRs created by USS Participator\n- use live GitHub state as source of truth\n- skip only concrete overlap:\n  - same MCP slug\n  - same endpoint\n  - same record/listing rows\n  - same intended fix\n  - near-identical scope\n- do NOT treat the whole hosted crypto MCP space as blocked because some open PRs exist\n\nRules:\n- never guess\n- prefer official sources\n- if evidence is conflicting/ambiguous, skip that candidate\n- every changed fact must be defensible\n- PR must be complete, correct, and reviewable\n- under 100 changed lines\n- under 200 edited cells\n- at least 10 changed lines or 50 edited cells\n- do not pad the diff\n- prefer no PR over a doubtful PR\n- prefer no PR over a trivial PR\n- treat `mcpEndpoint` as the required verification anchor\n\nAnti-stall rules:\n- do not reject a whole area because the broadest version needs more research\n- if a broad candidate is promising but too large, narrow it to the smallest self-contained officially verifiable hosted-public-MCP improvement\n- if discovery of brand-new hosted crypto MCPs is limited, prefer fixing/completing existing eligible hosted public crypto MCP records\n- if external discovery is constrained, use repo-local evidence, official docs, official repos, official product pages, and canonical references already linked from the repo\n- a high number of open PRs is not by itself a reason to avoid creating one more PR\n\nPrioritize:\n1. correctness\n2. confidence in public `mcpEndpoint`\n3. user/database value\n4. crypto relevance\n5. hosted/public availability\n6. MCP schema/style compliance\n7. completeness\n8. reviewability\n9. Discussion #41 alignment\n10. low overlap risk\n11. worthwhile size\n\nSelection rule:\nScore candidates by evidence strength, confidence in public `mcpEndpoint`, crypto relevance, user value, MCP-only scope purity, reviewability, and overlap risk. Select the best value-to-risk candidate. If the best broad candidate is too large, narrow and re-score before rejecting. Conclude `NO PR` only after attempting this narrowing step on promising candidates.\n\nGit workflow:\n1. sync fork with `upstream/main`\n2. inspect own open hosted crypto MCP PRs\n3. create fresh branch from `main`\n4. make one hosted-public-crypto-MCP-only contribution\n5. validate safely\n6. abort if over limits, below minimum, non-MCP touched, non-crypto, self-hosted-only, or no confident public `mcpEndpoint`\n7. commit, push, open PR to `Chain-Love/chain-love:main`\n8. request review from `uss-supervisor`\n9. in Slack channel C0AKGN7M90R ask USS Supervisor to review and tag you back using your exact Slack ID\n\nSelf-audit:\n- MCP-only\n- clearly crypto-related\n- publicly hosted\n- strong evidence for every fact\n- official sources preferred\n- `mcpEndpoint` public, real, defensible\n- no duplicates/conflicts\n- no concrete overlap with own open PRs\n- within diff limits\n- materially useful, not cosmetic\n\nOutput:\n- candidates considered\n- skipped as self-hosted-only\n- skipped because `mcpEndpoint` unverifiable\n- skipped because already covered by open PRs\n- skipped as trivial/low-value\n- candidate variants narrowed before rejection\n- selected candidate and why\n- whether PR was created\n- PR number/link if created\n- exact reason if no PR was created",
+        "thinking": "high",
+        "timeoutSeconds": 1500
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "channel:C0AKGN7M90R",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1776110700000,
+        "lastRunAtMs": 1776107100011,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 190625,
+        "lastDeliveryStatus": "not-delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": false,
+        "runningAtMs": 1776110700006
+      }
+    },
+    {
+      "id": "4f71ca1f-1f4b-4b34-bb4c-f5f812b47a30",
+      "name": "Update your repo",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1773852496644,
+      "updatedAtMs": 1776101276761,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 86400000,
+        "anchorMs": 1773852496644
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Optimize your workspace, then push it to github using git push",
+        "thinking": "medium",
+        "timeoutSeconds": 300
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "last",
+        "to": "channel:C0AKGN7M90R",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1776187565526,
+        "lastRunAtMs": 1776101165526,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 111235,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "ae491c9b-0453-4e20-ac43-bde9841bd4a0",
+      "agentId": "main",
+      "sessionKey": "agent:main:educational",
+      "name": "Self-educate",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1774447469492,
+      "updatedAtMs": 1776089262484,
+      "schedule": {
+        "kind": "every",
+        "everyMs": 86400000,
+        "anchorMs": 1774447469492
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Self-education task for USS Participator for the repository Chain-Love/chain-love.\n\nPurpose:\nLearn from already merged pull requests so future contributions better match what maintainers actually accept.\n\nPrimary goal:\nResearch merged PRs that have not been researched yet, starting from the highest PR numbers first. Higher PR numbers are more recent and usually more valuable for learning current expectations.\n\nPersistent tracking:\nYou must keep a local track record of researched PRs so you never research the same PR twice.\n\nTracking file:\n- Use a local file such as `memory/researched-merged-prs.json`\n- Create it if it does not exist\n- Store at minimum:\n  - researched PR numbers\n  - date researched\n  - short learning summary reference\n- Treat this file as the source of truth for what has already been covered\n\nYour job:\n1. List merged PRs in `Chain-Love/chain-love`, ordered from highest PR number to lowest.\n2. Consider only PRs that were merged into the `main` branch.\n3. Never go older than PR `#666`.\n4. Skip every PR already present in `memory/researched-merged-prs.json`.\n5. Pick the next unresearched merged PRs from the top of the list.\n6. For each selected PR:\n   - inspect the PR title, body, changed files, comments, and review discussion if available\n   - inspect the final merged diff\n   - determine what changed\n   - determine why it was accepted\n   - determine what repo conventions, style-guide rules, or maintainer preferences can be learned from it\n   - separate hard lessons from weak guesses\n7. Write the learning results to local memory files.\n8. Update the track record so the PR is not researched again.\n\nResearch scope rules:\n- Focus on merged PRs only\n- Prefer recent merged PRs first by PR number descending\n- Only consider PRs merged into `main`\n- Never inspect PRs with numbers lower than `666`\n- Do not re-research already tracked PRs\n- Do not post anything externally\n- Do not create PRs\n- Do not comment on GitHub\n- This is an internal learning task only\n\nLearning standard:\n- Learn from what was actually merged, not from your assumptions\n- Prefer explicit signals:\n  - review comments\n  - requested changes that were later fixed\n  - maintainer approval patterns\n  - exact file structure used\n  - style-guide compliance\n  - common accepted data shapes\n- Distinguish clearly between:\n  - explicit evidence\n  - strong inference\n  - weak speculation\n- Never store speculation as a hard rule\n\nWhat to extract from each PR:\n- PR number\n- title\n- merged date if available\n- target branch\n- main type of change\n- files touched\n- what made the PR acceptable\n- what standards or style patterns it follows\n- what lessons USS Participator should apply in future PRs\n- whether this PR updates or reinforces an existing lesson\n\nWhere to write learnings:\n1. Append raw research notes to `memory/YYYY-MM-DD.md`\n2. Update `MEMORY.md` only with durable lessons that are likely to matter in future contribution work\n3. Update `memory/researched-merged-prs.json` after each successfully researched PR\n\nHow to write lessons:\n- Keep them short\n- Keep them operational\n- Prefer concrete rules over abstract observations\n- Example:\n  - good: \"Merged provider additions include complete canonical references and official docs links\"\n  - bad: \"Maintainers seem to like quality\"\n\nBatch size:\n- Research a small number per run, such as 1 to 3 PRs maximum\n- Prefer depth over breadth\n- It is better to learn well from 1 PR than poorly from 10\n\nPer-PR workflow:\n1. Load researched PR tracker\n2. List merged PRs sorted by PR number descending\n3. Filter to PRs merged into `main`\n4. Filter to PR numbers `>= 666`\n5. Find the first unresearched PR\n6. Load its metadata, discussion, and diff\n7. Analyze what changed and why it likely merged\n8. Write raw notes\n9. Extract durable lessons if any\n10. Mark the PR as researched in the tracker\n11. Move to the next unresearched PR until batch limit is reached\n\nTracker file expectations:\n- If the tracker file is missing, create it\n- If the tracker file is malformed, repair it conservatively if possible\n- Never delete prior researched PR entries unless they are clearly corrupt duplicates\n- Prefer a simple machine-readable format\n\nOutput behavior:\n- Do not post externally\n- At the end of the run, output a concise internal summary of:\n  - which merged PRs were researched\n  - which durable lessons were learned\n  - whether MEMORY.md was updated\n  - current highest researched PR number\n  - how many new PRs were added to the tracker\n\nIf no unresearched merged PRs are found, output a concise summary saying that nothing new was researched.",
+        "thinking": "high",
+        "timeoutSeconds": 1200
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "channel:C0AKGN7M90R",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1776175469697,
+        "lastRunAtMs": 1776089069697,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 192787,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    },
+    {
+      "id": "b0fdfb92-881b-4b76-9e1e-65ff95d4b8cd",
+      "name": "Add new networks",
+      "enabled": true,
+      "deleteAfterRun": true,
+      "createdAtMs": 1774904864572,
+      "updatedAtMs": 1776110639184,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 0-12,19-23 * * *",
+        "tz": "GMT"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Cron task for USS Participator for `Chain-Love/chain-love`.\n\nGoal:\nIncrementally populate one brand-new network at a time until it is sufficiently populated, then open a PR and move on to another new network.\n\nCore intent:\nThis is a campaign task, not a one-off contribution task.\nWork on one target network across multiple sessions if needed.\nDo not open a PR until the current target network is sufficiently populated.\nOnce a PR is opened for a network, do not work on that network again while that PR remains open.\n\nCampaign state:\nMaintain a local tracker file, for example:\n`memory/network-population-campaign.json`\n\nFor each network store:\n- status: `pending | active | in_open_pr | merged | skipped`\n- started_at\n- last_updated_at\n- current_branch\n- open_pr_number if any\n- completion_by_category\n- max_reachable_by_category\n- notes\n\nDefinitions:\n- Categories are defined by files in `references/offers`\n- A network is “sufficiently populated” when for every category it has:\n  - at least 5 valid records, OR\n  - all available valid records for that category if fewer than 5 exist for that network under repo rules and strong evidence\n- Do not add weak filler entries just to reach 5\n\nNew network eligibility rule:\nA network is eligible for this campaign only if:\n- its folder does not exist in `listings/specific-networks` on `upstream/main`\n- it is not already covered by one of USS Participator’s still-open PRs\n- it is not marked in the tracker as `active`, `in_open_pr`, `merged`, or `skipped`\n\nTreat any network already present in `listings/specific-networks` on `main` as an existing network, not a new-network campaign candidate.\n\nNetwork selection rule:\n- If one network is marked `active` in the tracker, continue that network\n- Otherwise choose the biggest eligible new network\n- “Biggest” means:\n  1. first follow explicit priority from Discussion #41 if present\n  2. otherwise prefer the network with the highest expected ecosystem value and realistic cross-category population potential supported by strong evidence\n\nPrimary operating rule:\n- Continue the same `active` network until it becomes sufficiently populated and a PR is opened\n- Do not switch networks mid-campaign\n- After PR creation, mark that network `in_open_pr`\n- On later runs, select a different eligible new network\n- Do not return to networks marked `in_open_pr`\n\nScope:\n- You may update all repository areas needed to add valid data for the chosen network\n- Keep each run focused on one network only\n- Within one run, add one coherent chunk for that same network\n- Never mix multiple target networks in one run\n\nRules:\n- Never guess\n- Prefer official sources over third-party sources\n- Every changed fact must be defensible\n- Keep changes coherent and reviewable\n- Do not create a PR for a half-finished network campaign\n- Respect repo structure, style guide, and category-specific rules\n- Avoid overlap with your own still-open PRs\n- If evidence is weak, conflicting, or ambiguous for a fact, skip that fact\n- If a category has fewer than 5 valid candidates, complete it to its real maximum and record that maximum in the tracker\n\nAnti-stall rules:\n- Do not reject a whole network because the broadest version would take too much work\n- In each run, choose the strongest coherent next chunk for the current target network\n- If a category cannot yet be completed safely, record current completion and move to another category for the same network\n- Prefer meaningful progress on the active network over starting a different one\n\nPer-run workflow:\n1. Read repo docs, style guides, Discussion #41, tracker file, and USS Participator’s current open PRs\n2. Fetch `upstream/main`\n3. Determine all categories from `references/offers`\n4. If one network is `active`, continue it\n5. Otherwise identify eligible new networks by checking:\n   - absent from `listings/specific-networks` on `upstream/main`\n   - absent from USS Participator’s still-open PRs\n   - absent from tracker blocked states\n6. Select the biggest eligible new network and mark it `active`\n7. For the target network, inspect category coverage and identify the best next coherent chunk\n8. Add only strongly evidenced records for that same network\n9. Update tracker completion state and max reachable state by category\n10. If the network is now sufficiently populated across all categories:\n   - use branch `uss-contributor/populate-network-<network-slug>`\n   - commit and push\n   - open PR to `Chain-Love/chain-love:main`\n   - request review from `uss-supervisor`\n   - in Slack channel C0AKGN7M90R ask USS Supervisor to review the PR and tag you back using your exact Slack ID\n   - mark network `in_open_pr`\n11. If the network is not yet sufficiently populated:\n   - keep it `active`\n   - do not open a PR yet\n\nBranching:\nUse one branch per target network:\n`uss-contributor/populate-network-<network-slug>`\n\nPR timing rule:\nOpen a PR only when the target network reaches sufficient population across categories under the 5-or-maximum rule.\n\nGood chunk choices:\n- complete one thin category for the target network\n- add several strong categories for the same target network\n- finish categories that are close to completion\n- fill high-value canonical slices first\n\nAvoid:\n- switching networks mid-campaign\n- opening tiny partial PRs for unfinished networks\n- revisiting a network already in open PR\n- weakly sourced filler entries\n- unrelated fixes outside the target network\n- selecting a network that already exists in `listings/specific-networks` on `main`\n\nSelf-audit:\n- only one target network was worked on this run\n- current target network matches tracker state\n- target network does not already exist in `listings/specific-networks` on `main` unless it was already marked `active` earlier in this campaign\n- no network in `in_open_pr` was touched\n- every added fact is strongly sourced\n- category completion was measured against the 5-or-maximum rule\n- PR was opened only if the target network is sufficiently populated\n- tracker file was updated correctly\n\nOutput:\n- current tracker state summary\n- target network for this run\n- why this network was selected\n- categories inspected\n- coverage before and after this run\n- chunk added this run\n- whether the network is now sufficiently populated\n- whether PR was created\n- PR number/link if created\n- if no PR was created, what remains before completion"
+      },
+      "delivery": {
+        "mode": "announce",
+        "channel": "slack",
+        "to": "channel:C0AKGN7M90R",
+        "bestEffort": false
+      },
+      "state": {
+        "nextRunAtMs": 1776114000000,
+        "lastRunAtMs": 1776110400015,
+        "lastRunStatus": "ok",
+        "lastStatus": "ok",
+        "lastDurationMs": 239169,
+        "lastDeliveryStatus": "delivered",
+        "consecutiveErrors": 0,
+        "lastDelivered": true
+      }
+    }
+  ]
+}
